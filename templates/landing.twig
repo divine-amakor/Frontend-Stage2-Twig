@@ -1,0 +1,57 @@
+{% extends "base.twig" %}
+
+{% block title %}Welcome to Ticket Manager{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="container">
+        <div style="text-align: center; position: relative; z-index: 1;">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">Ticket Manager</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">
+                Streamline your support workflow with our powerful ticket management system
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="/auth/login" class="btn btn-primary">Login</a>
+                <a href="/auth/signup" class="btn" style="background: rgba(255,255,255,0.2); color: white;">Get Started</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div style="padding: 80px 0;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Why Choose Our Platform?</h2>
+            <p style="font-size: 1.1rem; color: #6b7280;">Everything you need to manage tickets efficiently</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            <div class="card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #667eea; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: white; font-size: 24px;">📋</span>
+                </div>
+                <h3 style="margin-bottom: 16px;">Easy Management</h3>
+                <p style="color: #6b7280;">Create, update, and track tickets with our intuitive interface</p>
+            </div>
+            
+            <div class="card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #10b981; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: white; font-size: 24px;">📊</span>
+                </div>
+                <h3 style="margin-bottom: 16px;">Real-time Analytics</h3>
+                <p style="color: #6b7280;">Monitor your team's performance with detailed statistics</p>
+            </div>
+            
+            <div class="card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #f59e0b; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: white; font-size: 24px;">🔒</span>
+                </div>
+                <h3 style="margin-bottom: 16px;">Secure & Reliable</h3>
+                <p style="color: #6b7280;">Your data is protected with enterprise-grade security</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

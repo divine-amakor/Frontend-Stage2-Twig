@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <h2>Ticket Manager</h2>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('landing')">Home</a>
+                    <a href="#" onclick="showPage('dashboard')" id="dashboard-link" style="display: none;">Dashboard</a>
+                    <a href="#" onclick="showPage('tickets')" id="tickets-link" style="display: none;">Tickets</a>
+                    <a href="#" onclick="showPage('login')" id="login-link">Login</a>
+                    <button id="logout-btn" class="btn btn-secondary" style="display: none;" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="landing-page" class="page">
+        <div class="hero">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="container">
+                <div style="text-align: center; position: relative; z-index: 1;">
+                    <h1 style="font-size: 3rem; margin-bottom: 20px;">Ticket Manager</h1>
+                    <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">
+                        Streamline your support workflow with our powerful ticket management system
+                    </p>
+                    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="showPage('login')" class="btn btn-primary">Login</button>
+                        <button onclick="showPage('signup')" class="btn" style="background: rgba(255,255,255,0.2); color: white;">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-page" class="page" style="display: none;">
+        <div class="hero" style="padding: 60px 0;">
+            <div class="circle circle-1"></div>
+            <div class="container">
+                <div style="text-align: center; position: relative; z-index: 1;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Welcome Back</h1>
+                    <p style="opacity: 0.9;">Sign in to access your ticket dashboard</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div style="padding: 60px 0;">
+                <div style="max-width: 400px; margin: 0 auto;">
+                    <div class="card">
+                        <h2 style="text-align: center; margin-bottom: 30px;">Login</h2>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                        </form>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p>Don't have an account? <a href="#" onclick="showPage('signup')">Sign up</a></p>
+                        </div>
+                        <div style="margin-top: 20px; padding: 12px; background: #f3f4f6; border-radius: 8px; font-size: 14px;">
+                            <strong>Test:</strong> admin@test.com / password
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="signup-page" class="page" style="display: none;">
+        <div class="hero" style="padding: 60px 0;">
+            <div class="circle circle-1"></div>
+            <div class="container">
+                <div style="text-align: center; position: relative; z-index: 1;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Get Started</h1>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div style="padding: 60px 0;">
+                <div style="max-width: 400px; margin: 0 auto;">
+                    <div class="card">
+                        <h2 style="text-align: center; margin-bottom: 30px;">Create Account</h2>
+                        <form id="signup-form">
+                            <div class="form-group">
+                                <label for="signup-email">Email Address</label>
+                                <input type="email" id="signup-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <input type="password" id="signup-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                        </form>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p>Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page" style="display: none;">
+        <div class="hero" style="padding: 60px 0;">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="container">
+                <div style="text-align: center; position: relative; z-index: 1;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Dashboard</h1>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div style="padding: 60px 0;">
+                <div class="stats">
+                    <div class="card stat-card">
+                        <div class="stat-number" id="total-tickets">0</div>
+                        <h3>Total Tickets</h3>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-number" style="color: #10b981;" id="open-tickets">0</div>
+                        <h3>Open Tickets</h3>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-number" style="color: #6b7280;" id="resolved-tickets">0</div>
+                        <h3>Resolved Tickets</h3>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button onclick="showPage('tickets')" class="btn btn-primary">Manage Tickets</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tickets-page" class="page" style="display: none;">
+        <div class="hero" style="padding: 60px 0;">
+            <div class="circle circle-1"></div>
+            <div class="container">
+                <div style="text-align: center; position: relative; z-index: 1;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Ticket Management</h1>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div style="padding: 60px 0;">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Create New Ticket</h3>
+                    <form id="ticket-form">
+                        <div class="form-group">
+                            <label for="ticket-title">Title *</label>
+                            <input type="text" id="ticket-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-status">Status *</label>
+                            <select id="ticket-status" required>
+                                <option value="open">Open</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-description">Description</label>
+                            <textarea id="ticket-description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Ticket</button>
+                    </form>
+                </div>
+                <div style="margin-top: 40px;">
+                    <h3>All Tickets (<span id="ticket-count">0</span>)</h3>
+                    <div id="tickets-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="text-align: center;">
+                <p>&copy; 2024 Ticket Manager. Built for GitHub Pages.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

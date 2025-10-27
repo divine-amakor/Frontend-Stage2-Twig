@@ -1,0 +1,69 @@
+{% extends "base.twig" %}
+
+{% block title %}Login - Ticket Manager{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 60px 0;">
+    <div class="circle circle-1"></div>
+    <div class="container">
+        <div style="text-align: center; position: relative; z-index: 1;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Welcome Back</h1>
+            <p style="opacity: 0.9;">Sign in to access your ticket dashboard</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div style="padding: 60px 0;">
+        <div style="max-width: 400px; margin: 0 auto;">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 30px;">Login</h2>
+                
+                {% if error %}
+                <div style="background: #fef2f2; color: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                    {{ error }}
+                </div>
+                {% endif %}
+                
+                <form method="POST" action="/auth/login" data-validate id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 20px;">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div style="text-align: center;">
+                    <p style="color: #6b7280;">Don't have an account? 
+                        <a href="/auth/signup" style="color: #667eea; text-decoration: none;">Sign up</a>
+                    </p>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 12px; background: #f3f4f6; border-radius: 8px; font-size: 14px;">
+                    <strong>Test Credentials:</strong><br>
+                    Email: admin@test.com<br>
+                    Password: password
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if success %}
+<script>
+    localStorage.setItem('ticketapp_session', '{{ token }}');
+    showToast('Login successful! Redirecting...', 'success');
+    setTimeout(() => {
+        window.location.href = '{{ redirect }}';
+    }, 1000);
+</script>
+{% endif %}
+{% endblock %}
