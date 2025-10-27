@@ -1,0 +1,58 @@
+{% extends "base.twig" %}
+
+{% block title %}Dashboard - Ticket Manager{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 60px 0;">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="container">
+        <div style="text-align: center; position: relative; z-index: 1;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Dashboard</h1>
+            <p style="opacity: 0.9;">Overview of your ticket management system</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div style="padding: 60px 0;">
+        <div class="stats">
+            <div class="card stat-card">
+                <div class="stat-number">{{ stats.total }}</div>
+                <h3>Total Tickets</h3>
+                <p style="color: #6b7280;">All tickets in the system</p>
+            </div>
+            
+            <div class="card stat-card">
+                <div class="stat-number" style="color: #10b981;">{{ stats.open }}</div>
+                <h3>Open Tickets</h3>
+                <p style="color: #6b7280;">Tickets awaiting attention</p>
+            </div>
+            
+            <div class="card stat-card">
+                <div class="stat-number" style="color: #6b7280;">{{ stats.resolved }}</div>
+                <h3>Resolved Tickets</h3>
+                <p style="color: #6b7280;">Successfully closed tickets</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/tickets" class="btn btn-primary" style="font-size: 1.1rem; padding: 16px 32px;">
+                Manage Tickets
+            </a>
+        </div>
+        
+        <div class="card" style="margin-top: 40px;">
+            <h3 style="margin-bottom: 20px;">Quick Actions</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <a href="/tickets" class="btn btn-success" style="text-align: center; text-decoration: none;">
+                    View All Tickets
+                </a>
+                <a href="/tickets#create" class="btn btn-primary" style="text-align: center; text-decoration: none;">
+                    Create New Ticket
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
